@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A to-do list app with due dates, priorities and saved tasks.">
+  <title>My Tasks | To-Do List</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="top">
+      <div>
+        <h1>My tasks</h1>
+        <p id="todayDate"></p>
+      </div>
+      <span class="badge" id="taskCount">0 tasks</span>
+    </header>
+
+    <!-- Progress -->
+    <section class="card" aria-label="Progress">
+      <div class="progress-row">
+        <span>Today's progress</span>
+        <b id="progressText">0 of 0 done</b>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </section>
+
+    <!-- Add a task -->
+    <section class="card add-box" aria-label="Add a task">
+      <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off" aria-label="Task name">
+      <div class="add-row">
+        <input type="date" id="dateInput" aria-label="Due date">
+        <select id="priorityInput" aria-label="Priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="addBtn" class="btn-primary">Add</button>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="active" aria-pressed="false">Active</button>
+      <button class="filter" data-filter="done" aria-pressed="false">Done</button>
+    </div>
+
+    <!-- Task list -->
+    <ul id="taskList"></ul>
+    <p id="emptyMsg"></p>
+
+    <button id="clearBtn" class="btn-clear" hidden>Clear completed</button>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

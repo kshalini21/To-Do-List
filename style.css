@@ -1,0 +1,398 @@
+/* ---------- Colors (change the whole look from here) ---------- */
+:root {
+  --bg: #121212;
+  --card: #1c1c1c;
+  --text: #f2f0ea;
+  --muted: #9a968a;
+  --accent: #f59e0b;
+  --on-accent: #1a1200;
+  --soft: #2e2a1c;
+  --border: #2c2c2c;
+  --danger: #ef6b6b;
+
+  --high: #ef6b6b;
+  --medium: #f1b24a;
+  --low: #7fb77e;
+}
+
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.5rem 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- Tech grid background (fixed, fades out toward the edges) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ---------- Header ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.top h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.top p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.badge {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+/* ---------- Progress ---------- */
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.progress-row b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bar {
+  height: 12px;
+  background: var(--soft);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 12px;
+  transition: width 0.35s ease;
+}
+
+/* ---------- Add box ---------- */
+.add-box input,
+.add-box select,
+.task-edit input,
+.task-edit select {
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  color-scheme: dark;
+}
+
+.add-box input:focus,
+.add-box select:focus,
+.task-edit input:focus,
+.task-edit select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#taskInput {
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+
+.add-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.add-row input[type="date"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 12px;
+  padding: 0.65rem 1.3rem;
+  font-weight: 600;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.filter {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.3rem 1rem;
+  font-size: 0.85rem;
+}
+
+.filter.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* ---------- Tasks ---------- */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.8rem 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.check:checked {
+  background: var(--accent);
+}
+
+.check:checked::after {
+  content: "\2713";
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.task.done .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-high { background: var(--high); }
+.dot-medium { background: var(--medium); }
+.dot-low { background: var(--low); }
+
+.pill {
+  background: var(--soft);
+  padding: 0.05rem 0.55rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.due.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 0.2rem;
+}
+
+.link-btn:hover {
+  color: var(--text);
+}
+
+.link-btn.delete {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.link-btn.delete:hover {
+  color: var(--danger);
+}
+
+/* ---------- Edit mode ---------- */
+.task-edit {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.task-edit .edit-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-edit .edit-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-edit .edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.btn-secondary {
+  background: var(--soft);
+  color: var(--text);
+  border: none;
+  border-radius: 12px;
+  padding: 0.55rem 1.1rem;
+}
+
+/* ---------- Empty message + clear ---------- */
+#emptyMsg {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.2rem 0;
+}
+
+.btn-clear {
+  display: block;
+  margin: 0.8rem auto 0;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 0.35rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.btn-clear:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 440px) {
+  body {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .add-row {
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .task-edit .edit-row {
+    flex-direction: column;
+  }
+}
